@@ -1,27 +1,37 @@
-// ------------------------
+// ------------------------------
 // Elemente auswählen
-// ------------------------
-const mainTitle = document.getElementById("mainTitle"); // H1-Titel
-const userInput = document.getElementById("userInput"); // Eingabefeld
-const updateTitleBtn = document.getElementById("updateTitleBtn"); // Button
+// ------------------------------
+const userInput = document.getElementById("userInput");
+const sendMessageBtn = document.getElementById("sendMessageBtn");
+const messageContainer = document.getElementById("messageContainer");
 
-// ------------------------
-// Event: Button klicken
-// ------------------------
-updateTitleBtn.addEventListener("click", function() {
-    // Holen Sie den eingegebenen Text
-    const newTitle = userInput.value.trim();
+// ------------------------------
+// Event: Nachricht senden
+// ------------------------------
+sendMessageBtn.addEventListener("click", function() {
+    // Den eingegebenen Text holen
+    const text = userInput.value.trim();
 
-    if(newTitle !== "") {
-        // Aktualisieren Sie den Haupttitel
-        mainTitle.textContent = newTitle;
-
-        // Leeren Sie das Eingabefeld nach der Aktualisierung
-        userInput.value = "";
-
-        // Optional: Nachricht anzeigen
-        alert("Der Titel wurde erfolgreich geändert!");
-    } else {
-        alert("Bitte geben Sie zuerst einen Text ein!");
+    // Überprüfen, ob der Text leer ist
+    if(text === "") {
+        alert("Bitte geben Sie zuerst eine Nachricht ein!");
+        return;
     }
+
+    // Gewählte Position der Nachricht ermitteln
+    const position = document.querySelector('input[name="position"]:checked').value;
+
+    // Neue Nachricht erstellen
+    const message = document.createElement("div");
+    message.classList.add("message", position);
+    message.textContent = text;
+
+    // Nachricht zum Container hinzufügen
+    messageContainer.appendChild(message);
+
+    // Eingabefeld leeren
+    userInput.value = "";
+
+    // Scrollen, damit die neue Nachricht sichtbar ist
+    message.scrollIntoView({behavior: "smooth"});
 });
