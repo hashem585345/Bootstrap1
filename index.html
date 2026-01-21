@@ -3,59 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Professionelles CSS-Layout</title>
-    <!-- ربط ملف CSS خارجي -->
-    <link rel="stylesheet" href="styles.css">
-    <!-- مكتبة Font Awesome للأيقونات -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Dynamisches JS Beispiel</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header>
-        <h1>Professionelles CSS-Layout</h1>
-        <p>Ein Design, das Ihre CSS-Fähigkeiten mit Bildern, Texten und Icons zeigt</p>
+        <h1 id="mainTitle">Willkommen!</h1>
+        <p id="introText">
+            Geben Sie einen Text ein und ändern Sie den Titel oben.
+        </p>
     </header>
 
-    <div class="container">
-        <div class="card">
-            <img src="https://picsum.photos/300/200?random=1" alt="Bild 1">
-            <div class="card-content">
-                <h3>Kartentitel 1</h3>
-                <p>Dieser Beispieltext zeigt, wie man Texte innerhalb einer CSS-Karte elegant formatiert.</p>
-                <div class="icons">
-                    <i class="fa-brands fa-facebook"></i>
-                    <i class="fa-brands fa-twitter"></i>
-                    <i class="fa-brands fa-instagram"></i>
-                </div>
-            </div>
-        </div>
+    <section class="interactive-section">
+        <h2>Interaktive Eingabe</h2>
+        <input type="text" id="userInput" placeholder="Geben Sie hier einen neuen Titel ein">
+        <button id="updateTitleBtn">Titel aktualisieren</button>
+        <p>Jedes Mal, wenn Sie auf den Button klicken, wird der Titel oben geändert.</p>
+    </section>
 
-        <div class="card">
-            <img src="https://picsum.photos/300/200?random=2" alt="Bild 2">
-            <div class="card-content">
-                <h3>Kartentitel 2</h3>
-                <p>Diese Karten können verwendet werden, um Ihre Projekte oder Bilder auf ansprechende Weise zu präsentieren.</p>
-                <div class="icons">
-                    <i class="fa-brands fa-facebook"></i>
-                    <i class="fa-brands fa-twitter"></i>
-                    <i class="fa-brands fa-instagram"></i>
-                </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://picsum.photos/300/200?random=3" alt="Bild 3">
-            <div class="card-content">
-                <h3>Kartentitel 3</h3>
-                <p>Hover-Effekte machen die Seite dynamisch und professionell.</p>
-                <div class="icons">
-                    <i class="fa-brands fa-facebook"></i>
-                    <i class="fa-brands fa-twitter"></i>
-                    <i class="fa-brands fa-instagram"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-
+    <script src="script.js"></script>
 </body>
 </html>
